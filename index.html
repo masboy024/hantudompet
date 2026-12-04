@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HantuDompet — Teman Pengeluaran Harian</title>
+<meta name="description" content="HantuDompet: teman pengeluaran harian ber-UI rumah hantu. Catat pengeluaran dalam hitungan detik, kategorisasi cerdas, jaga anggaranmu dari hantu tanggal tua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="haunted-header">
+    <div class="moon" aria-hidden="true">🌕</div>
+    <svg class="house-silhouette" viewBox="0 0 400 60" aria-hidden="true">
+      <path d="M0 60 L0 38 L30 38 L30 20 L55 38 L70 38 L70 28 L95 10 L120 28 L120 38 L150 38 L150 18 L175 38 L200 38 L200 25 L230 38 L260 38 L260 15 L285 38 L310 38 L310 30 L340 12 L365 30 L365 38 L400 38 L400 60 Z" fill="#0b0817"/>
+    </svg>
+    <div class="header-text">
+      <h1 class="title">HantuDompet</h1>
+      <p class="subtitle">Rumah hantu kecil penjaga dompetmu 👻</p>
+    </div>
+  </header>
+
+  <!-- BERANDA -->
+  <main>
+  <section id="screen-home" class="screen active">
+    <div class="ghost-wrap">
+      <div id="ghost" class="ghost" aria-hidden="true">
+        <div class="ghost-body">
+          <div class="ghost-face">
+            <span class="eye left"></span><span class="eye right"></span>
+            <span id="ghost-mouth" class="mouth smile"></span>
+          </div>
+          <div class="ghost-wave"></div>
+        </div>
+        <div class="ghost-shadow"></div>
+      </div>
+      <p id="ghost-line" class="ghost-line">Si Dompet siap menemanimu malam ini.</p>
+    </div>
+
+    <div id="budget-banner" class="banner hidden" role="alert"></div>
+
+    <div class="card today-card">
+      <h2>Hari ini</h2>
+      <p class="big-number" id="today-total">Rp0</p>
+      <p class="muted"><span id="today-count">0</span> catatan · kategori terbesar: <span id="today-top">—</span></p>
+      <div class="candle-wrap" title="Sisa anggaran harian">
+        <div class="candle"><div id="candle-fill" class="candle-fill" style="height:100%"></div><div class="candle-flame">🕯️</div></div>
+        <p class="muted">Lilin anggaran harian: <span id="budget-left">Rp100.000</span> tersisa dari <span id="budget-daily">Rp100.000</span></p>
+      </div>
+    </div>
+
+    <div class="card streak-card">
+      <h2>🕯️ Ritual Malam</h2>
+      <p class="streak-number"><span id="streak-count">0</span> malam beruntun</p>
+      <div id="streak-candles" class="streak-candles" aria-label="Lilin streak 7 hari terakhir"></div>
+      <p class="muted" id="streak-note">Catat satu pengeluaran (atau tandai hari tanpa pengeluaran) untuk menyalakan lilin malam ini.</p>
+      <div id="badges" class="badges"></div>
+      <button id="btn-nospend" class="btn ghost-btn">🌙 Hari tanpa pengeluaran</button>
+    </div>
+
+    <button id="btn-open-add" class="btn primary big">＋ Catat Pengeluaran</button>
+    <p class="hint">Aturan rumah: satu catatan maksimal 5 detik. Kalau terasa berat, app-nya yang salah.</p>
+  </section>
+
+  <!-- RIWAYAT -->
+  <section id="screen-history" class="screen">
+    <h2>📜 Lorong Catatan</h2>
+    <p class="muted">Ketuk kategori sebuah catatan untuk mengoreksinya — dua kali koreksi kata yang sama, Si Dompet mengingatnya selamanya.</p>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- RINGKASAN -->
+  <section id="screen-summary" class="screen">
+    <h2>🪦 Laporan Penjaga Makam</h2>
+    <div class="card">
+      <h3>7 hari terakhir</h3>
+      <p class="big-number" id="week-total">Rp0</p>
+      <p class="muted">Kategori teratas: <span id="week-top">—</span></p>
+      <div id="week-chart" class="bar-chart"></div>
+    </div>
+    <div class="card">
+      <h3>Minggu ini vs minggu lalu</h3>
+      <p id="week-compare">Belum ada data minggu lalu untuk dibandingkan.</p>
+    </div>
+    <div class="card">
+      <h3>👻 Hantu Tanggal Tua</h3>
+      <p id="payday-ghost">Atur anggaran bulanan di Pengaturan supaya Si Dompet bisa meramal tanggal dompetmu habis.</p>
+    </div>
+  </section>
+
+  <!-- PENGATURAN -->
+  <section id="screen-settings" class="screen">
+    <h2>🕳️ Ruang Bawah Tanah</h2>
+    <div class="card">
+      <h3>Jimat Anggaran</h3>
+      <label>Anggaran harian (Rp)
+        <input id="input-budget-daily" type="number" min="0" step="1000" inputmode="numeric">
+      </label>
+      <label>Anggaran bulanan (Rp)
+        <input id="input-budget-monthly" type="number" min="0" step="10000" inputmode="numeric">
+      </label>
+      <button id="btn-save-budget" class="btn primary">Simpan anggaran</button>
+      <p class="muted">Default saran: harian Rp100.000. Kosongkan bulanan bila tidak mau memakai proyeksi hantu tanggal tua.</p>
+    </div>
+    <div class="card">
+      <h3>📖 Aturan pribadiku</h3>
+      <p class="muted">Kata-kata yang sudah kauajarkan pada Si Dompet (koreksi 2×).</p>
+      <ul id="rules-list" class="rules-list"></ul>
+    </div>
+    <div class="card">
+      <h3>Data</h3>
+      <div class="row">
+        <button id="btn-export" class="btn">⬇️ Ekspor JSON</button>
+        <label class="btn file-btn">⬆️ Impor JSON<input id="input-import" type="file" accept="application/json" hidden></label>
+      </div>
+      <button id="btn-wipe" class="btn danger">🗑️ Hapus semua data</button>
+      <p class="muted">Semua data tinggal di perangkatmu (localStorage). Tanpa akun, tanpa server, tanpa biaya.</p>
+    </div>
+    <div class="card">
+      <h3>Tentang</h3>
+      <p class="muted">HantuDompet v1 — untuk Kiroween 2026 (Costume Contest). Dirancang mengikuti spesifikasi &amp; steering Kiro di folder <code>/.kiro</code>; implementasi v1 ditulis manual karena akun Kiro terkunci sementara (lihat README).</p>
+    </div>
+  </section>
+  </main>
+
+  <!-- MODAL CATAT -->
+  <div id="add-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Catat pengeluaran">
+    <div class="modal-card">
+      <h2>🧾 Panggil Arwah Catatan</h2>
+      <label>Tulis bebas, mis. “kopi 25rb”
+        <input id="input-quick" type="text" placeholder="kopi 25rb" autocomplete="off">
+      </label>
+      <p class="muted small">Atau isi manual di bawah — teks bebas diurai otomatis saat kamu mengetik.</p>
+      <label>Nominal (Rp)
+        <input id="input-amount" type="text" inputmode="numeric" placeholder="25000" autocomplete="off">
+      </label>
+      <div class="keypad" id="keypad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="000">000</button><button data-k="0">0</button><button data-k="⌫">⌫</button>
+      </div>
+      <div id="category-chips" class="chips"></div>
+      <label>Catatan (opsional, maks 80 karakter)
+        <input id="input-note" type="text" maxlength="80" placeholder="kopi susu gula aren" autocomplete="off">
+      </label>
+      <div class="row">
+        <button id="btn-yesterday" class="btn">📅 Kemarin</button>
+        <span id="add-date-label" class="muted">Hari ini</span>
+      </div>
+      <p id="add-error" class="error hidden"></p>
+      <div class="row">
+        <button id="btn-save-expense" class="btn primary big">👻 Catat!</button>
+        <button id="btn-cancel-add" class="btn">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button data-nav="home" class="nav-btn active">🏠<span>Beranda</span></button>
+    <button data-nav="history" class="nav-btn">📜<span>Riwayat</span></button>
+    <button id="nav-add" class="nav-btn nav-add" aria-label="Catat pengeluaran">＋</button>
+    <button data-nav="summary" class="nav-btn">🪦<span>Ringkasan</span></button>
+    <button data-nav="settings" class="nav-btn">🕳️<span>Pengaturan</span></button>
+  </nav>
+</div>
+<div class="fog" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
