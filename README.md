@@ -6,7 +6,7 @@ HantuDompet is a tiny daily expense companion with a polished haunted-house UI, 
 
 <!-- DRAFT — finalise after the build: replace the live demo URL and add screenshots (Beranda, Catat, Ringkasan). -->
 
-**Live demo:** [to be filled after GitHub Pages is enabled]
+**Live demo:** https://masboy024.github.io/hantudompet/
 
 ## What it does
 
